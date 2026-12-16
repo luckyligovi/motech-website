@@ -101,18 +101,20 @@
 /*
   The glass surfaces, in three weights.
 
-  Only `glass` carries a backdrop-filter, and that is deliberate. A blur reveals what is
-  behind it; blurring a smooth gradient returns the same smooth gradient at the cost of a
-  compositing layer. So the heavy weight is reserved for the panes that genuinely sit over
-  detail — the sticky header and action bar, which content scrolls beneath, and panels laid
-  over photography — while ordinary cards get the tint, the light edge and the transparency
-  without paying for a blur nobody can see. On the About page that is the difference between
-  forty blurred layers and five.
+  All three now carry a real backdrop-filter. They did not before: blurring a flat, barely-
+  there gradient returns the same flat gradient, so the lighter two weights traded the blur
+  away entirely rather than pay for one nobody could see. That was the wrong trade once the
+  look itself was the point — a tint with no blur reads as a dim panel, not glass, no matter
+  how translucent it is. The backdrop below was made more vivid at the same time, so there is
+  real colour and shape for all three weights to actually distort.
 
-  If a section ever gains a photographic background, its cards should move to `glass`.
+  The blur radius still scales down with the weight, so the cost scales down too: `glass` is
+  the heaviest, reserved for panes over photography or scrolling content; `glass-card` and
+  `glass-soft` are lighter blurs, cheap enough to use on every card on a page without the
+  frosting disappearing.
 
-    glass        over photography or scrolling content: blurred, and darker, because a
-                 photograph can be any colour
+    glass        over photography or scrolling content: the strongest blur, and darker,
+                 because a photograph can be any colour
     glass-card   the default surface: cards, tables, panels
     glass-soft   a panel nested in another, or a full-width band, where the default would
                  stack into something muddy
@@ -122,10 +124,10 @@
   own border — pair with `border border-line`, so a caller can leave the edge off.
 */
 @utility glass {
-  background-color: rgb(4 14 28 / 0.58);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
-  -webkit-backdrop-filter: blur(18px) saturate(135%);
-  backdrop-filter: blur(18px) saturate(135%);
+  background-color: rgb(4 14 28 / 0.5);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     background-color: rgb(7 27 51 / 0.95);
@@ -133,19 +135,43 @@
 }
 
 @utility glass-card {
-  background-color: rgb(255 255 255 / 0.06);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07);
+  background-color: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: #142031;
+  }
 }
 
 @utility glass-soft {
-  background-color: rgb(255 255 255 / 0.035);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  background-color: rgb(255 255 255 / 0.045);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(10px) saturate(130%);
+  backdrop-filter: blur(10px) saturate(130%);
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    background-color: #0d1a2c;
+  }
 }
 
 /*
-  The backdrop every pane is blurring: a deep navy wash with three slow colour fields in it.
-  Fixed, so the colour stays put while content scrolls over it, and `pointer-events: none`
-  so it never swallows a click.
+  The backdrop every pane is blurring: three colour fields over a deep navy wash, fixed so
+  they stay put while content scrolls over them, and pointer-events: none so they never
+  swallow a click.
+
+  More saturated than the first version, on purpose: a blur only reads as glass when there
+  is real colour and shape behind it to distort. The earlier wash was so faint that even a
+  blurred card looked the same as an unblurred one — correct physically, invisible in
+  practice. These are still soft-edged fields, not shapes with a hard outline, so they read
+  as atmosphere rather than as graphics sitting behind the content.
+
+  The glow strength is capped, not just picked by eye: at full strength under the brightest
+  glow, a glass-card's muted text and the accent colour both drop below 4.5:1. These values
+  are the highest that still clear it in that worst case (checked by compositing muted/accent
+  text over a glass-card sitting directly on the strongest glow) — more vivid would look
+  better in isolation and fail quietly for whoever is reading small grey text on a bright day.
 */
 @utility page-backdrop {
   position: fixed;
@@ -153,10 +179,11 @@
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60rem 40rem at 12% -8%, rgb(56 189 248 / 0.16), transparent 60%),
-    radial-gradient(48rem 36rem at 92% 12%, rgb(129 90 240 / 0.14), transparent 62%),
-    radial-gradient(52rem 42rem at 70% 96%, rgb(14 165 233 / 0.12), transparent 60%),
-    linear-gradient(180deg, #061325 0%, #040e1c 55%, #061325 100%);
+    radial-gradient(60rem 40rem at 12% -8%, rgb(56 189 248 / 0.18), transparent 62%),
+    radial-gradient(50rem 38rem at 94% 10%, rgb(168 85 247 / 0.16), transparent 64%),
+    radial-gradient(54rem 44rem at 72% 98%, rgb(14 165 233 / 0.15), transparent 62%),
+    radial-gradient(40rem 32rem at 30% 55%, rgb(236 72 153 / 0.1), transparent 60%),
+    linear-gradient(180deg, #071a30 0%, #040e1c 55%, #071a30 100%);
 }
 
 /* Faint technical grid used behind the hero. Purely decorative. */
@@ -357,10 +384,14 @@
   }
 
   .glass-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     background-color: #142031;
   }
 
   .glass-soft {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     background-color: #0d1a2c;
   }
 
