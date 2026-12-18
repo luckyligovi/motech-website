@@ -7,6 +7,8 @@ import { courses } from '../../lib/courses'
 import { schools } from '../../data/schools'
 import Container from '../ui/Container'
 import Logo from '../shared/Logo'
+import FacebookIcon from '../ui/FacebookIcon'
+import InstagramIcon from '../ui/InstagramIcon'
 import WhatsAppIcon from '../ui/WhatsAppIcon'
 
 const footerLinkClass =
@@ -14,7 +16,7 @@ const footerLinkClass =
 const currentYear = new Date().getFullYear()
 
 export default function SiteFooter() {
-  const { contact } = siteConfig
+  const { contact, social } = siteConfig
   const whatsapp = whatsappHref()
 
   return (
@@ -77,6 +79,35 @@ export default function SiteFooter() {
                   <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-whatsapp" />
                   <a href={whatsapp} className={footerLinkClass}>
                     WhatsApp
+                  </a>
+                </li>
+              )}
+              {/* TikTok is null until the institute supplies it — see
+                  docs/CONTENT-TO-CONFIRM.md, "Social media" — so only a confirmed platform
+                  ever shows a link here. */}
+              {social.facebook && (
+                <li className="flex gap-3">
+                  <FacebookIcon className="mt-0.5 size-4 shrink-0 text-accent" />
+                  <a
+                    href={social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={footerLinkClass}
+                  >
+                    Facebook
+                  </a>
+                </li>
+              )}
+              {social.instagram && (
+                <li className="flex gap-3">
+                  <InstagramIcon className="mt-0.5 size-4 shrink-0 text-accent" />
+                  <a
+                    href={social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={footerLinkClass}
+                  >
+                    Instagram
                   </a>
                 </li>
               )}

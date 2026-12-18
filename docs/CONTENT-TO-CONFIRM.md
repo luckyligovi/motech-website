@@ -76,7 +76,11 @@ the original digital files, or the brochure artwork.
 
 ### Other
 - An email address on the institute's own domain would read as more credible than Gmail.
-- Official social media accounts, or we add none.
+- Official social media accounts — **Facebook and Instagram confirmed and live** (both named
+  in `siteConfig.social`, footer and /contact). Each was verified by name before adding: the
+  Facebook page's title reads "Motech Technology Training Institute | Nairobi"; the Instagram
+  bio reads "Motech Technology Training Institute" and its handle, @mtti_2025, matches the
+  institute's own initials. **TikTok still not supplied.**
 - Testimonials, only if genuine, attributed and authorised.
 - A privacy policy, required under the Kenya Data Protection Act before any real enquiry form
   is added. The site currently stores and sends nothing: every enquiry link opens the

@@ -94,6 +94,22 @@ export const siteConfig = {
    * requirements. Separate from course fees.
    */
   registrationFee: { amount: 1000, note: 'non-refundable, payable every calendar year' },
+
+  /**
+   * Official social accounts. `null` means "not confirmed" — the same convention as the
+   * course data — so an unconfirmed platform never shows a guessed or placeholder link.
+   *
+   * Both were given directly by the institute and confirmed by name before being added:
+   * the Facebook page's title reads "Motech Technology Training Institute | Nairobi"; the
+   * Instagram bio reads "Motech Technology Training Institute" and its handle, @mtti_2025,
+   * matches the institute's own initials. TikTok has not been supplied; see
+   * docs/CONTENT-TO-CONFIRM.md, "Social media".
+   */
+  social: {
+    facebook: 'https://www.facebook.com/profile.php?id=61586412724874',
+    instagram: 'https://www.instagram.com/mtti_2025',
+    tiktok: null,
+  },
 }
 
 export const mainPhone = siteConfig.contact.phones[0]

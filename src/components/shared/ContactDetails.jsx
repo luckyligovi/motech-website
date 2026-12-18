@@ -2,6 +2,8 @@ import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { siteConfig } from '../../config/site'
 import { mailtoHref, telHref, whatsappHref } from '../../lib/contactLinks'
 import Button from '../ui/Button'
+import FacebookIcon from '../ui/FacebookIcon'
+import InstagramIcon from '../ui/InstagramIcon'
 import WhatsAppIcon from '../ui/WhatsAppIcon'
 
 function ContactCard({ icon: Icon, iconClassName = 'text-accent', title, children }) {
@@ -22,9 +24,9 @@ function ContactCard({ icon: Icon, iconClassName = 'text-accent', title, childre
 
 const textLinkClass = 'w-fit rounded font-semibold text-accent underline-offset-4 hover:underline'
 
-/** Call, email and visit details for the Contact page. */
+/** Call, email, visit and social details for the Contact page. */
 export default function ContactDetails() {
-  const { contact } = siteConfig
+  const { contact, social } = siteConfig
   const whatsapp = whatsappHref('Hello Motech, I would like to ask about a course.')
 
   return (
@@ -70,6 +72,33 @@ export default function ContactDetails() {
           Open in Google Maps
         </Button>
       </ContactCard>
+
+      {/* TikTok stays unlisted until the institute supplies it — see
+          docs/CONTENT-TO-CONFIRM.md, "Social media". */}
+      {(social.facebook || social.instagram) && (
+        <ContactCard icon={social.facebook ? FacebookIcon : InstagramIcon} title="Follow us">
+          {social.facebook && (
+            <a
+              href={social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLinkClass}
+            >
+              Facebook
+            </a>
+          )}
+          {social.instagram && (
+            <a
+              href={social.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={textLinkClass}
+            >
+              Instagram
+            </a>
+          )}
+        </ContactCard>
+      )}
     </div>
   )
 }
