@@ -31,6 +31,42 @@ export default function SiteFooter() {
               Nairobi.
             </p>
             <p className="mt-3 text-xs text-white/60">Reg. no. {siteConfig.registration}</p>
+
+            {/* A compact icon row, not another list of labelled links: social platforms read
+                as a single "find us elsewhere" strip, separate from the Contact column's actual
+                contact methods. TikTok is null until the institute supplies it, so this row
+                simply has two icons today instead of three — see
+                docs/CONTENT-TO-CONFIRM.md, "Social media". */}
+            {(social.facebook || social.instagram) && (
+              <ul className="mt-5 flex gap-3">
+                {social.facebook && (
+                  <li>
+                    <a
+                      href={social.facebook}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Motech on Facebook"
+                      className="grid size-9 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors hover:border-accent/40 hover:text-accent"
+                    >
+                      <FacebookIcon className="size-4" />
+                    </a>
+                  </li>
+                )}
+                {social.instagram && (
+                  <li>
+                    <a
+                      href={social.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Motech on Instagram"
+                      className="grid size-9 place-items-center rounded-lg border border-white/15 text-white/75 transition-colors hover:border-accent/40 hover:text-accent"
+                    >
+                      <InstagramIcon className="size-4" />
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
           </div>
 
           <nav aria-labelledby="footer-explore" className="md:col-span-3">
@@ -79,35 +115,6 @@ export default function SiteFooter() {
                   <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-whatsapp" />
                   <a href={whatsapp} className={footerLinkClass}>
                     WhatsApp
-                  </a>
-                </li>
-              )}
-              {/* TikTok is null until the institute supplies it — see
-                  docs/CONTENT-TO-CONFIRM.md, "Social media" — so only a confirmed platform
-                  ever shows a link here. */}
-              {social.facebook && (
-                <li className="flex gap-3">
-                  <FacebookIcon className="mt-0.5 size-4 shrink-0 text-accent" />
-                  <a
-                    href={social.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={footerLinkClass}
-                  >
-                    Facebook
-                  </a>
-                </li>
-              )}
-              {social.instagram && (
-                <li className="flex gap-3">
-                  <InstagramIcon className="mt-0.5 size-4 shrink-0 text-accent" />
-                  <a
-                    href={social.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={footerLinkClass}
-                  >
-                    Instagram
                   </a>
                 </li>
               )}
