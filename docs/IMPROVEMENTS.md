@@ -128,7 +128,27 @@ Written to be read out or forwarded as-is.
 
 ---
 
-## 5. Not recommended
+## 5. Fixed, worth a second look
+
+Bugs that were caught and already patched — logged here so there's a record outside the
+commit history, and so they can be independently re-checked on the live site rather than
+just trusted from the diff.
+
+1. **Fee notes were being silently dropped on the catalogue table.** `formatFee`'s
+   `withUnit: false` path (used when a table's column header already states the fee period,
+   so repeating it per row would be noise) was dropping the fee's *note* along with its
+   *unit* — but a note like "per package" is never redundant the way a shared unit can be.
+   **Accounting Packages** and the ICT short course **Graphic Design** both quote "per
+   package" and were showing as a bare total (e.g. "KSh 4,000" with no "per package").
+   Fixed in commit `4d188ad`, 18 December 2026. Worth checking both of those rows on
+   `/courses` directly: the fee should read "KSh 4,000 per package", not just "KSh 4,000".
+2. **A single-level course with no `levels` array never had its own `feeUnit` honoured** —
+   only `duration`, `fee`, `requirement` and `feeNote` were forwarded from the row to the
+   merge logic. Every course this applied to before now happened to want its school's
+   default unit, so it went unnoticed until the Health Sciences additions (a flat one-time
+   fee in a school billed per month) hit the same path. Fixed in the same commit.
+
+## 6. Not recommended
 
 - **A student or staff portal**, and **e-learning on its own subdomain.** Thika runs both.
   They are separate products with their own hosting, accounts, support burden and data
