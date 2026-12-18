@@ -422,6 +422,47 @@ export const courseRows = [
     ],
   },
 
+  // Supplied directly by the institute over WhatsApp on 18 December 2026 — not from the
+  // printed brochure, which is why these three carry no `printed` field and no examiner: the
+  // brochure is silent on all three, not misprinting them. The fee is a flat total for the
+  // whole course, unlike the rest of this school's per-month fees, so feeUnit is set to null
+  // explicitly on each row rather than left to inherit the school's "per month" default — see
+  // the comment on buildCourse's unlevelled branch in src/lib/courses.js for why that matters.
+  // Entry requirement was not given, so it stays unset rather than guessed.
+  {
+    school: 'health-sciences',
+    name: 'Nursing Assistant (CNA)',
+    summary:
+      'Hands-on patient care training for hospital and clinical settings, including a three-month hospital attachment.',
+    duration: '1 year, including a 3-month hospital attachment',
+    fee: 70000,
+    feeUnit: null,
+    feeNote: 'paid in instalments',
+    source: 'Supplied by the institute over WhatsApp, 18 December 2026.',
+  },
+  {
+    school: 'health-sciences',
+    name: 'Pharmacy Assistant',
+    summary:
+      'Dispensing and pharmacy support training, including a three-month hospital attachment.',
+    duration: '1 year, including a 3-month hospital attachment',
+    fee: 70000,
+    feeUnit: null,
+    feeNote: 'paid in instalments',
+    source: 'Supplied by the institute over WhatsApp, 18 December 2026.',
+  },
+  {
+    school: 'health-sciences',
+    name: 'Perioperative Theatre Technician',
+    summary:
+      'Operating theatre support training, including a three-month hospital attachment.',
+    duration: '1 year, including a 3-month hospital attachment',
+    fee: 70000,
+    feeUnit: null,
+    feeNote: 'paid in instalments',
+    source: 'Supplied by the institute over WhatsApp, 18 December 2026.',
+  },
+
   // ── School of Humanities and Social Sciences ─────────────────────────────────────────────
   {
     school: 'humanities',

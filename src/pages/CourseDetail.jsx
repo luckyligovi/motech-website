@@ -64,7 +64,10 @@ export default function CourseDetail() {
             <p className="mt-2 text-muted">
               {course.levels.length > 1
                 ? `This course is offered at ${course.levels.length} levels. Each has its own entry requirement, duration and fee.`
-                : 'Taken from the institute’s course brochure.'}
+                : // `source` overrides the brochure claim for a course supplied some other way
+                  // — e.g. the Health Sciences additions given over WhatsApp — so this line
+                  // never states a provenance the course doesn't actually have.
+                  (course.source ?? 'Taken from the institute’s course brochure.')}
             </p>
             <div className="mt-5">
               <CourseFacts course={course} />

@@ -33,13 +33,18 @@ export const FEE_UNIT_LABEL = {
 /**
  * "KSh 15,000 per term", or "KSh 15,000" where the brochure states no period.
  *
- * `withUnit: false` drops the period, for a table whose column header already carries it —
- * repeating "per month" down forty rows is noise, not information.
+ * `withUnit: false` drops the period only, for a table whose column header already carries
+ * it — repeating "per month" down forty rows is noise, not information. The note is a
+ * different kind of thing and always shows regardless: "per package" or "paid in
+ * instalments" is never redundant the way a shared unit can be, and dropping it silently
+ * misstated real prices — "KSh 4,000" read as the whole course, when the brochure means
+ * KSh 4,000 *per package*. (Caught when Health Sciences' three WhatsApp-supplied courses hit
+ * the same code path with "paid in instalments" and lost it the same way.)
  */
 export const formatFee = (fee, { withUnit = true } = {}) => {
   if (!fee) return null
-  const suffix = withUnit ? [FEE_UNIT_LABEL[fee.unit], fee.note] : []
-  return [`KSh ${fee.amount.toLocaleString('en-KE')}`, ...suffix].filter(Boolean).join(' ')
+  const unit = withUnit ? FEE_UNIT_LABEL[fee.unit] : null
+  return [`KSh ${fee.amount.toLocaleString('en-KE')}`, unit, fee.note].filter(Boolean).join(' ')
 }
 
 /**
@@ -92,8 +97,21 @@ const buildCourse = (row) => {
   }
 
   // A course with no `levels` has a single unnamed one, described on the row itself.
+  //
+  // feeUnit is forwarded here as of the Health Sciences additions below: before them, no
+  // unlevelled row ever set its own feeUnit, so every one of them silently inherited its
+  // school's default. That was never exercised, but it was a live bug waiting for exactly the
+  // case it hit — a course whose fee is a flat one-time total, in a school whose default fee
+  // is quoted per month. Without this, a KSh 70,000 one-time fee would have rendered as
+  // "KSh 70,000 per month".
   const specs = row.levels ?? [
-    defined({ requirement: row.requirement, duration: row.duration, fee: row.fee, feeNote: row.feeNote }),
+    defined({
+      requirement: row.requirement,
+      duration: row.duration,
+      fee: row.fee,
+      feeUnit: row.feeUnit,
+      feeNote: row.feeNote,
+    }),
   ]
   const levels = specs.map((spec) => buildLevel(school, spec))
   const fees = across(levels, 'fee')
